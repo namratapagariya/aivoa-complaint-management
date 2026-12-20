@@ -12,14 +12,14 @@ app = FastAPI(title="AIVOA Complaint Management API")
 # Allow the React frontend (running on a different port) to call this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "https://aivoa-complaint-management-cyan.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    allow_origins=[
-    "http://localhost:5173",
-    "https://aivoa-complaint-management-cyan.vercel.app/",
-],
 )
 
 app.include_router(complaints.router, prefix="/api", tags=["complaints"])
